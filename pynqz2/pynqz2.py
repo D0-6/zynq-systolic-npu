@@ -32,6 +32,11 @@ npu = ol.npu_top_0 if hasattr(ol, "npu_top_0") else getattr(ol, list(ol.ip_dict.
 dma = ol.axi_dma_0
 
 IMAGE_PATH = "digit_7.png"
+if not os.path.exists(IMAGE_PATH):
+    for candidate in ("../test_images/digit_7.png", "test_images/digit_7.png"):
+        if os.path.exists(candidate):
+            IMAGE_PATH = candidate
+            break
 
 
 def preprocess_mnist_image(path: str) -> np.ndarray:

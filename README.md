@@ -31,6 +31,7 @@ An 8x8 (64-PE) INT8 systolic-array CNN accelerator targeting the AMD/Xilinx Zynq
 - `verilog/` — Synthesizable RTL (`npu_top.v`, `systolic_core.v`, `pe_int8.v`, `act_sram.v`, `weight_rom_64.v`, `addr_gen.v`, `axi4_lite_slave.v`, `npu_controller.v`, `argmax_10.v`) and `weights_64.mem`.
 - `testbench/` — [tb_npu_dma.v](testbench/tb_npu_dma.v), [tb_npu_top_test.v](testbench/tb_npu_top_test.v), and unit testbenches.
 - `test_vectors/` — Quantized MNIST test images, bias hex vectors, and layer config.
+- `test_images/` — Sample PNG digits (`digit_0.png`–`digit_9.png`) for PYNQ-Z2 testing.
 - `constraints/` — [pynq_z2.xdc](constraints/pynq_z2.xdc).
 - `pynqz2/` — Exported [npu.bit](pynqz2/npu.bit), [npu.hwh](pynqz2/npu.hwh), DMA runner [pynqz2.py](pynqz2/pynqz2.py), and Vivado timing/utilization reports.
 - `build_bitstream.tcl`, `pack_weights.py`, `verify_npu.py` — Vivado build, weight packer, and `xsim` golden verification scripts.
@@ -50,7 +51,7 @@ vivado -mode batch -source build_bitstream.tcl
 ```
 
 ### 3. PYNQ-Z2 Execution
-Copy `pynqz2/npu.bit`, `pynqz2/npu.hwh`, `pynqz2/pynqz2.py`, and a test PNG (e.g. `digit_7.png`) to the PYNQ-Z2 board and run:
+Copy `pynqz2/npu.bit`, `pynqz2/npu.hwh`, `pynqz2/pynqz2.py`, and test PNGs from `test_images/` (e.g. `test_images/digit_7.png`) to the PYNQ-Z2 board and run:
 ```bash
 sudo python3 pynqz2.py
 ```
