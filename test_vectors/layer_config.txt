@@ -1,0 +1,30 @@
+# layer_config.txt — paste these constants into your Verilog
+# Format: parameter LAYER_M = ...; parameter LAYER_SHIFT = ...;
+# SHIFT = 20 for all conv layers
+
+[conv1]
+  w_scale    = 160.108257
+  x_scale    = 127.000000
+  y_scale    = 46.111243
+  multiplier = 0.0022677197
+  M          = 2378       // for (acc * M) >> 20
+  SHIFT      = 20
+  // Verilog: out = clip((acc * 2378) >> 20, 0, 127)
+
+[conv2]
+  w_scale    = 178.335103
+  x_scale    = 46.111243
+  y_scale    = 10.015282
+  multiplier = 0.0012179221
+  M          = 1277       // for (acc * M) >> 20
+  SHIFT      = 20
+  // Verilog: out = clip((acc * 1277) >> 20, 0, 127)
+
+[linear]
+  w_scale    = 257.062664
+  x_scale    = 10.015282
+  y_scale    = 1.000000
+  multiplier = 0.0003884166
+  M          = 407       // for (acc * M) >> 20
+  SHIFT      = 20
+  // Verilog: out = clip((acc * 407) >> 20, 0, 127)

@@ -1,0 +1,21 @@
+# Build / simulator outputs
+.Xil/
+xsim.dir/
+__pycache__/
+*.jou
+*.log
+*.pb
+*.vvp
+*.wdb
+*.str
+*.dcp
+dfx_runtime.txt
+
+# Raw MNIST binaries (~63 MB; downloaded by mnist_model_npu.py if retraining)
+data/
+
+# Legacy/draft reports kept local
+EDI_NPU_Technical_Report.pdf
+Week1_Report.pdf
+week1_read.md
+NPU_FLOW.md

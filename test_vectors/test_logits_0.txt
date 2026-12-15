@@ -1,0 +1,12 @@
+# Image 0 — predicted digit = 7
+logit[0] = -23070
+logit[1] = -28183
+logit[2] = -5473
+logit[3] = 4679
+logit[4] = -18650
+logit[5] = -22684
+logit[6] = -62955
+logit[7] = 35557
+logit[8] = -14851
+logit[9] = 1637
+argmax = 7
